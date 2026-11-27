@@ -1,2 +1,21 @@
-User_Name: Vboxuser42
-Password: 3d29F27qauHmy8Yp
+User_Name: vboxuser
+root Password: Admin_User1
+root user: ammirzae42
+domain name 42vienna.com
+
+normal suer: ammirzae
+normal user pass: Qwertyu789
+disk pass: Zxcvbnmlkjhgfdsa5
+
+get groups
+getent group <groupname>
+
+
+fancy shutdown
+sudo systemctl poweroff
+
+
+connect via shh:
+ssh ammirzae@localhost -p 4241
+
+https://noreply.gitbook.io/born2beroot/virtual-machine-setup/installing-and-configuring-ssh/connecting-via-ssh
