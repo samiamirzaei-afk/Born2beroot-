@@ -3,30 +3,26 @@
 cpu_os=$(uname -a)
 #to get the CPU architecture and linux version
 
-actual_core_count=$(grep "physical id" /proc/cpuinfo | wc -l)
+actual_core_count=$(grep "physical id" /proc/cpuinfo | sort -u | wc -l)
 #readings from cpuinfo and just tells me the number of cores
 #lscpu | grep "^Core" could also work but needs more work
 
-virtual_core_count=$(grep "processor" /proc/cpuinfo | wc -l)
+virtual_core_count=$(grep "processor" /proc/cpuinfo |  wc -l)
 #logical cores count, a system with 2 cores, 4 threads will give 4 cores
 
 
 mem_used=$(free --mega | awk '$1 == "Mem:" {print $3}')
 mem_total=$(free --mega | awk '$1 == "Mem:" {print $2}')
-mem_percentage=$((($used_mem * $total_mem) / 100))
+mem_percentage=$((($mem_used * 100) / $mem_total))
 
 #disk_used=$(df -m | grep "^/dev/" | grep -v "/boot" | awk '{u+=$3} END {print u}')
 #disk_total=$(df -m | grep "^/dev/" | grep -v "/boot" | awk '{t+=$2} END {printf("%.1f"), t/1024}')
 #disk_percentage=$(df -m | grep "^/dev/" | grep -v "/boot" | awk '{u+=$3; t+=$2} END {printf("%d"), u/t*100}')
 
-disk_used=$(df -m | grep "^/dev/" | grep -v "/boot" | awk '{u+=$3} END {print u}')
+disk_used=$(df -m | grep "^/dev/" | grep -v "/boot" | awk '{u+=$3} END {printf ("%.1f"), u/1024}')
 disk_total=$(df -m | grep "^/dev/" | grep -v "/boot" | awk '{t+=$2} END {printf("%.1f"), t/1024}')
 disk_percentage=$(df -m | grep "^/dev/" | grep -v "/boot" | awk '{u+=$3; t+=$2} END {printf("%d"), u/t*100}')
 #"^" means at the start for grep
-
-
-df -m | grep "/dev/" | grep -v "/boot" | awk '{use += $3} {total += $2} END {printf("(%d%%)\n"), use/total*100}'
-# total used hard drive space
 
 cpu_load=$(vmstat 1 2 | tail -1 | awk '{print 100-$15"%"}')
 #to get the cpu load, need to read from the second to avrage it between the last check, not just from boot
@@ -68,3 +64,17 @@ sudo_count=$(journalctl -q _COMM=sudo | grep COMMAND | wc -l)
 #one question I have is is this nut user depended?			<==******
 
 
+
+echo "  #Architecture: $cpu_os
+	#Physical CPU: $actual_core_count
+	#Virtual CPU: $virtual_core_count
+	#Ram: $mem_used/$mem_total mb ($mem_percentage %)
+	#Disk: $disk_used/$disk_total GB ($disk_percentage %)
+	#CPU load: $cpu_load
+	#Last boot: $last_reboot
+	#LVM: $is_lvm_active
+	#TCP connections: $TCP_connections_count
+	#Active users: $current_users
+	#IP: $ip_address 
+	#MAC: $mac_adress
+	#Sudo count: $sudo_count"
