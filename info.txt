@@ -18,4 +18,11 @@ sudo systemctl poweroff
 connect via shh:
 ssh ammirzae@localhost -p 4241
 
+check time-zone:
+timedatectl
+#you can also change it byt adding `set-timezone Europe/Vienna` to that command
+
 https://noreply.gitbook.io/born2beroot/virtual-machine-setup/installing-and-configuring-ssh/connecting-via-ssh
+
+make sure the scropt is AT sterver runtime.
+either wait and print it later, OOORRR wait until someone logs in
