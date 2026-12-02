@@ -26,3 +26,6 @@ https://noreply.gitbook.io/born2beroot/virtual-machine-setup/installing-and-conf
 
 make sure the scropt is AT sterver runtime.
 either wait and print it later, OOORRR wait until someone logs in
+
+
+how to change host name, look it up!
